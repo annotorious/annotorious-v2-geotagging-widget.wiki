@@ -1,4 +1,9 @@
-TODO...
+The Geotagging Widget needs a configured gazetteer API endpoint to support place search. There are two built-in API connectors: 
+
+- one that queries [OpenStreetMap](https://openstreetmap.org/), using the public version of their [Nominatim API](https://nominatim.org/)
+- one that queries the [World Historical Gazetteer Places union index](https://whgazetteer.org/usingapi/)
+
+You can configure which built-in gazetteer service to use via the `search` config option:
 
 ```js
 var config = {
@@ -16,3 +21,5 @@ var anno = Annotorious.init({
   ]
 });
 ```
+
+### Configuring your own gazetteer connector
