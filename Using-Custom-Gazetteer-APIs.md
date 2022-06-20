@@ -31,7 +31,7 @@ Instead of `osm` or `whg`, you can also provide a JavaScript function to connect
 
 The format of the response object __must__ be as follows:
 
-```json
+```js
 {
   lat: 48.2,
   lng: 16.37,
