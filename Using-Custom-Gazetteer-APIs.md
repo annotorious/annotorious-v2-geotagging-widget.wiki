@@ -30,3 +30,24 @@ Instead of `osm` or `whg`, you can also provide a JavaScript function to connect
 - return as response a `Promise` of a single object that represents the top-most search result for the query
 
 The format of the response object __must__ be as follows:
+
+```json
+{
+  lat: 48.2,
+  lng: 16.37,
+  geometry: {
+    type: 'Point',
+    coordinates: [ 16.37, 48.2 ]
+  },
+  bounds: [ 48.0483537", "48.3683537", "16.2125042", "16.5325042"],
+  uri: 'https://sws.geonames.org/2761369'
+}
+```
+
+Field details:
+
+- `lat`: latitude of a representative point (e.g. centroid)
+- `lng`: longitude of a representative point (e.g. centroid)
+- `geometry`: GeoJSON geometry (supports all GeoJSON geometry types)
+- `uri`:  gazetteer URI (__optional!__)
+
