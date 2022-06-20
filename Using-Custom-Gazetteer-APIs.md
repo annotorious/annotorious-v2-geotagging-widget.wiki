@@ -39,7 +39,6 @@ The format of the response object __must__ be as follows:
     type: 'Point',
     coordinates: [ 16.37, 48.2 ]
   },
-  bounds: [ 48.0483537", "48.3683537", "16.2125042", "16.5325042"],
   uri: 'https://sws.geonames.org/2761369'
 }
 ```
@@ -50,4 +49,36 @@ Field details:
 - `lng`: longitude of a representative point (e.g. centroid)
 - `geometry`: GeoJSON geometry (supports all GeoJSON geometry types)
 - `uri`:  gazetteer URI (__optional!__)
+
+### Using your custom function
+
+To use a custom function, simply supply it as an argument to the `search` property in the config.
+
+```js
+var MyGazetteerConnector = function(query) {
+  return fetch('https://www.example.com/my-gazetteer?q=' + query).then(function(res) {
+    return res.json();
+  }).then(function(data) {
+    // Crosswalk to the format expected by the widget -
+    // this part depends on the schema of your API!
+    return {
+      lat: data[0].latitude,
+      lng: data[0].longitude,
+      geometry: {
+        type: 'Point',
+        coordinates: [ data[0].longitude, data[0].latitude ]
+      }
+    }
+  });
+}
+
+var anno = Annotorious.init({
+  image: 'hallstatt',
+  widgets: [
+    { widget: recogito.GeoTagging({ search: MyGazetteerConnector }) },
+  ]
+});
+```
+
+
 
