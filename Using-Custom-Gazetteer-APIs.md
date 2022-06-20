@@ -23,3 +23,10 @@ var anno = Annotorious.init({
 ```
 
 ### Configuring your own gazetteer connector
+
+Instead of `osm` or `whg`, you can also provide a JavaScript function to connect other gazetteer APIs. The function __must__:
+
+- take a string as input (= the search query=
+- return as response a `Promise` of a single object that represents the top-most search result for the query
+
+The format of the response object __must__ be as follows:
